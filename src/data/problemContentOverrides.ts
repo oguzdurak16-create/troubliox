@@ -1,6 +1,112 @@
 import type { Problem } from "./problems";
 
 const overrides: Record<string, Partial<Problem>> = {
+  "samsung-dishwasher-dc-error": {
+    title: "Samsung dishwasher dC error: check the door and latch",
+    summary: "On Samsung dishwashers covered by the linked DC guidance, a cycle that will not start or stops just after Start can point to a door closure problem. Check the load, latch and cabinet clearance before assuming a part has failed.",
+    updated: "2026-12-02",
+    likelyCauses: [
+      "A utensil or pan handle projects beyond the rack and stops the door closing",
+      "Food residue or debris prevents the latch from engaging",
+      "Cabinet trim or a countertop overhang interferes with the door",
+      "The dishwasher still cannot confirm closure after external obstructions are cleared",
+    ],
+    quickChecks: [
+      { title: "Clear the door opening", detail: "With the dishwasher stopped, push the racks fully in and reposition any utensil or pan handle that protrudes. Close the door firmly without slamming.", level: "safe" },
+      { title: "Check the accessible latch and cabinet clearance", detail: "Look for debris around the latch and contact between the door and surrounding trim. Wipe away accessible residue without probing the latch or removing panels.", level: "safe" },
+      { title: "Note when dC returns", detail: "If the door closes freely but the same message returns as the cycle starts, record the exact display and model number for Samsung support.", level: "safe" },
+      { title: "Keep the door safety switch intact", detail: "A damaged latch or recurring code after the external checks needs model-specific service. Do not force the door or bypass the switch.", level: "stop" },
+    ],
+    decisionTitle: "Does the dishwasher door close freely?",
+    observations: [
+      { label: "The door closes after a pan handle is moved", advice: "The load was interfering with closure. Retry one normal cycle if the door and latch look undamaged." },
+      { label: "The door rubs on the cabinet or countertop", advice: "Have the installation clearance checked before replacing a latch." },
+      { label: "The door closes normally but dC returns immediately", advice: "Give Samsung the complete model number and describe when the display appears. The code does not identify a failed part by itself." },
+    ],
+    whenToStop: [
+      "The door, hinge or latch is loose, cracked or jammed",
+      "There is leaking, a burning smell or repeated dC after the external checks",
+    ],
+    faq: [
+      { question: "What does dC mean on a Samsung dishwasher?", answer: "Samsung's dishwasher guidance lists DC for a machine that will not start or stops shortly after Start and directs owners to check door closure, obstructions and the latch." },
+      { question: "Can dC appear after loading a tall pan?", answer: "Yes. A protruding handle can prevent the door from closing fully. Push the rack in and reposition the pan so the door closes without force." },
+      { question: "Does dC mean that I need a new latch?", answer: "No. Rule out the load, debris and cabinet interference first. If the problem persists, Samsung can use the exact model and the behavior at startup to diagnose it." },
+    ],
+    modelNote: "This guide follows Samsung's dishwasher DC entry. A washer door code or a different dishwasher display needs the manual for that appliance.",
+    sources: [
+      { label: "Samsung UK Support — Dishwasher information codes, DC entry", url: "https://www.samsung.com/uk/support/home-appliances/displayed-information-codes-on-my-dishwasher/" },
+    ],
+  },
+  "lg-washer-sud-error": {
+    title: "LG washer Sud error: why the cycle takes longer",
+    summary: "LG front-load washers can show Sud when they detect excess foam. On models covered by LG's guide, the washer can add a suds-reduction cycle that extends the wash by about two hours.",
+    updated: "2026-12-02",
+    likelyCauses: [
+      "The detergent dose is too high for the wash load",
+      "The detergent produces too much foam for the washer",
+      "Changing detergent concentration without adjusting the amount leaves too much detergent in the wash",
+    ],
+    quickChecks: [
+      { title: "Allow the suds-reduction cycle to finish", detail: "If the washer is still operating normally and is not leaking, let the automatic routine complete. Do not add more detergent.", level: "safe" },
+      { title: "Check the detergent label and dose", detail: "Follow the washer manual for detergent type. Follow the product's dosing instructions for its concentration and load size, and reduce the dose if sudsing persists.", level: "safe" },
+      { title: "Record any additional code separately", detail: "Note whether Sud clears or the display changes to an OE drain code. Check that second code in the exact model guide before choosing the next step.", level: "safe" },
+    ],
+    decisionTitle: "Does Sud clear once the automatic routine finishes?",
+    observations: [
+      { label: "The cycle runs longer and Sud then clears", advice: "This matches LG's documented suds-reduction behavior. Review the detergent dose before the next load." },
+      { label: "Sud repeatedly returns with the recommended detergent and a lower dose", advice: "Record the complete model number, detergent and cycle. Ask LG to check the model before replacing parts." },
+      { label: "Water remains and an OE code appears", advice: "Use LG's OE drain guidance for that model. Sud alone is not a drain pump diagnosis." },
+    ],
+    whenToStop: [
+      "Foam or water leaks out of the washer",
+      "The display persists after correcting the detergent type and dose, or another code appears repeatedly",
+    ],
+    faq: [
+      { question: "How long can an LG washer stay on Sud?", answer: "LG says the extra suds-reduction cycle can add about two hours on the front-load models covered by its guide." },
+      { question: "Why did my LG washer stop spinning on Sud?", answer: "LG says excess foam detected during spin can stop the washer to help prevent leakage. Check the model instructions before trying to continue." },
+      { question: "Is Sud the same as OE?", answer: "No. Sud indicates excess foam in LG's front-load guide. OE is a drain error and should be checked separately if it appears." },
+    ],
+    modelNote: "Applies to the front-load washers covered by LG's Sud guidance. Check your exact model for the cycle and detergent instructions.",
+    sources: [
+      { label: "LG USA Support — Front Load Washer Error Code List, Sud section", url: "https://www.lg.com/us/support/help-library/lg-washer-error-code-list--20155069413456" },
+    ],
+  },
+  "wifi-says-incorrect-password-but-password-is-correct": {
+    title: "Wi-Fi says incorrect password: isolate the device or network",
+    summary: "If Wi-Fi rejects a password you expect to work, first test a fresh connection to the same network on another trusted device. Then check the saved network on the failing device or have the owner verify the current credentials.",
+    updated: "2026-12-02",
+    likelyCauses: [
+      "The device still has credentials saved from before the password changed",
+      "The selected network is a similarly named guest or extender network",
+      "The printed setup password differs from the current Wi-Fi password",
+      "The failing device cannot use the network's current security settings",
+    ],
+    quickChecks: [
+      { title: "Confirm the network name and the current password", detail: "Check the exact Wi-Fi network name and ask its owner for the current Wi-Fi password. A sticker may show only the default, and the router administration password is a separate credential.", level: "safe" },
+      { title: "Try a fresh connection on a second trusted device", detail: "A device that is already connected is not testing the password you just typed. Use a device that can join the same network with the verified password.", level: "safe" },
+      { title: "Recreate the saved network on the failing device", detail: "On iPhone or iPad, open Settings → Wi-Fi and use the information button next to the network to forget it if that option is available. On Windows, use Settings → Network & internet → Wi-Fi → Manage known networks. Then reconnect to the exact network name.", level: "safe" },
+      { title: "Escalate a managed network or compatibility problem", detail: "If fresh connections work elsewhere but fail on this device, check its software and the network's supported settings with the owner or IT administrator.", level: "caution" },
+    ],
+    decisionTitle: "Can another device join from scratch with the same password?",
+    observations: [
+      { label: "A second device joins successfully", advice: "Focus on the failing device's saved network profile, updates and compatibility." },
+      { label: "Both devices reject a fresh connection", advice: "Check the current password and network name with the network owner before changing any settings." },
+      { label: "Existing devices work but new devices fail", advice: "Treat the existing connections as inconclusive. Ask the owner to verify the credentials and whether new devices need separate enrollment." },
+    ],
+    whenToStop: [
+      "The network is administered by a workplace, school or someone else",
+      "You cannot verify that the network name belongs to the intended owner",
+    ],
+    faq: [
+      { question: "Why can my other devices connect if this password is rejected?", answer: "They may be using a saved profile. A fresh connection on another trusted device is a better test of the password you are entering now." },
+      { question: "Does forgetting Wi-Fi reset the router?", answer: "No. It removes the network's saved settings on that device. Make sure you have the current credentials before forgetting it." },
+      { question: "Why does the password printed on the router fail?", answer: "The factory password may have been changed. The router's admin login also may differ from the network password." },
+    ],
+    sources: [
+      { label: "Apple Support — If your iPhone or iPad won't connect to a Wi-Fi network", url: "https://support.apple.com/en-us/102766" },
+      { label: "Microsoft Support — Fix Wi-Fi connection issues in Windows", url: "https://support.microsoft.com/en-gb/windows/experience/connectivity-networking/fix-wi-fi-connection-issues-in-windows" },
+    ],
+  },
   "lg-dishwasher-ne-error": {
     "title": "LG dishwasher nE: check load interference before service",
     "summary": "LG’s general dishwasher support guide associates nE with abnormal impeller operation and advises rearranging dishes that may obstruct movement. If the display persists, LG calls for service. The message alone does not prove that a diverter motor or its position sensor must be replaced.",
